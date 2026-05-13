@@ -7,6 +7,61 @@ Drop-in **runtime prefab → Texture2D pipeline for Unity 6**. Queue your charac
 Built for and battle-tested in <strong><a href="https://leapoflegends.com">Leap of Legends</a></strong> — a cross-platform multiplayer game in active development on Steam, Google Play (internal testing), TestFlight, and macOS. Every cosmetic thumbnail in the game's store, equip screen, and reward chests is rendered through this pipeline. <a href="https://store.steampowered.com/app/2269500/">Wishlist on Steam</a> — public mobile store pages coming soon.
 </blockquote>
 
+## Demo
+
+**[▶ Live WebGL preview](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)** — 25-tile grid spanning all three rendering modes: 4 animated characters (`AnimatorClip` — run cycle), 10 ships / boats (`YawRotation` — 360° loop), 11 props (`Static`). Filter by category, toggle locked-greyscale post-process, switch animated tiles to hover-only playback. Mobile (< 768 CSS-px) reflows to a 2-column grid with a bottom drawer for options + stats.
+
+[![Unity Prefab Thumbnail Renderer — interactive WebGL preview. 25-tile grid: animated characters run in place, ships spin a full 360°, props render as stills; category filter, locked-greyscale toggle, hover-to-animate toggle, lazy-loading tiles with ds-spinner from the design system.](docs/screenshots/prefab_thumbnail_renderer_showcase.gif)](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)
+
+The repo is a complete Unity project — clone, open in Unity 6, press Play. The demo scene auto-spawns:
+
+- **4 animated characters** (Kenney `animated-characters-1` rig + 4 CC0 skins) — `AnimatorClip` mode, 24 frames sampled across `run.fbx`. Two are owned (full colour), two are locked (greyscale-dimmed via the bundled `ThumbnailPostProcess`).
+- **10 ships / boats** (Kenney `pirate-kit` + `watercraft-pack`) — `YawRotation` mode, a 24-frame full 360° spin so the player sees every side without dragging.
+- **11 props** (chests, barrels, cannons, flags, bottles) — `Static` mode, the cheap one-frame default.
+- A **category filter** (`All / Chars / Ships / Props`) — switching categories cancels in-flight renders for off-tab tiles so the queue prioritises what the user can see.
+- A **lazy-load** `ThumbnailTile` element that **only queues its render after layout** lands the tile in the visible viewport. Scrolling tiles into view triggers their render; tiles never seen pay zero render cost.
+- A **`ds-spinner`** from the bundled design system placed inside each tile, fading out the moment the first frame lands.
+- A **mobile-friendly** UXML/USS layout. Below 768 CSS-px the title / promo / tabs / grid reflow into a single column and the options panel becomes a bottom drawer (`ds-drawer--bottom`) triggered by a pinned "Options & Stats" pill.
+
+### Cloning this demo project
+
+The demo's UI consumes the design system as a git submodule (vendored at `Vendor/unity-ui-document-design-system`) and links the drop-in folder into `Assets/DesignSystem` via a per-clone OS link. **Pure-runtime consumers of the renderer (the recipe in [Installation](#installation) below) don't need the design system** — only this repo's demo scene does.
+
+```bash
+git clone --recurse-submodules https://github.com/sinanata/unity-prefab-thumbnail-renderer
+cd unity-prefab-thumbnail-renderer
+```
+
+Then create the link from `Assets/DesignSystem` to the vendored copy:
+
+```powershell
+# Windows — directory junction (no admin / Developer Mode required)
+cmd /c mklink /J Assets\DesignSystem Vendor\unity-ui-document-design-system\Assets\DesignSystem
+```
+
+```bash
+# macOS / Linux — symbolic link
+ln -s ../Vendor/unity-ui-document-design-system/Assets/DesignSystem Assets/DesignSystem
+```
+
+The junction / symlink itself is gitignored; each contributor re-runs the command after their first clone. Open in Unity 6000.3.8f1 (or compatible) and press Play in `Assets/Demo/Scenes/PrefabThumbnailDemo.unity`.
+
+If you forgot `--recurse-submodules`, run `git submodule update --init --recursive` after the fact, then create the link.
+
+### Build the WebGL preview locally
+
+The build flow lives in a shared cross-platform orchestrator vendored as a submodule at `Tools/.orchestrator/` — clone with submodules so `Build-Demo.ps1`'s shim resolves:
+
+```powershell
+git submodule update --init --recursive
+copy Tools\Build\config.example.json Tools\Build\config.local.json
+# Edit unity.windowsEditorPath if Unity isn't in C:\Program Files\Unity\Hub\Editor\6000.3.8f1\
+.\Tools\Build\Build-Demo.ps1 -Serve     # build + serve at http://localhost:3000
+.\Tools\Build\Build-Demo.ps1 -Deploy    # build + force-push to gh-pages
+```
+
+`Build-Demo.ps1` is a thin shim — the heavy lifting (lockfile cleanup, Burst-AOT auto-retry, live progress, deploy worktree) lives in [`unity-cross-platform-local-build-orchestrator`](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator). See `Tools/Build/README.md` for daily usage and the orchestrator's README for the full reference.
+
 ---
 
 ```csharp
@@ -38,44 +93,6 @@ void Update() => renderer.Tick();
 var anim = renderer.GetAnimated(item.Id);
 if (anim != null) myImage.style.backgroundImage = anim.GetFrameAt(playbackSeconds);
 ```
-
-## Demo
-
-The repo is a complete Unity project — clone, open in Unity 6, press Play. The demo scene auto-spawns a tile grid with **all three rendering modes side by side**:
-
-- **4 animated characters** (Kenney `animated-characters-1` rig + 4 CC0 skins) — `AnimatorClip` mode, 24 frames of an idle loop. Two are owned (full colour), two are locked (greyscale-dimmed via the bundled post-process).
-- **10 ships / boats** (Kenney `pirate-kit` + `watercraft-pack`) — `YawRotation` mode, a 24-frame full 360° spin so the player sees every side without dragging.
-- **11 props** (chests, barrels, cannons, flags, bottles) — `Static` mode, the cheap one-frame default.
-- A **category filter** (`All / Characters / Ships / Props`) — switching categories cancels in-flight renders for off-tab tiles so the queue prioritises what the user can see.
-- A **lazy-load** `ThumbnailTile` element that **only queues its render after layout** lands the tile in the visible viewport. Scrolling tiles into view triggers their render; tiles never seen pay zero render cost.
-- A **`ds-spinner` from the bundled design system** placed inside each tile, fading out the moment the first frame arrives.
-- A **mobile-friendly** UXML/USS layout. Below 768 CSS-px the title, promo, tabs, grid, and controls panel all reflow into a single column.
-
-```
-1. git clone --recurse-submodules https://github.com/sinanata/unity-prefab-thumbnail-renderer
-2. mklink /J Assets\DesignSystem Vendor\unity-ui-document-design-system\Assets\DesignSystem    (Windows)
-   ln -s ../Vendor/unity-ui-document-design-system/Assets/DesignSystem Assets/DesignSystem   (macOS / Linux)
-3. Open in Unity 6000.3.8f1 (or compatible).
-4. Open Assets/Demo/Scenes/PrefabThumbnailDemo.unity and hit Play.
-```
-
-The demo's UI consumes the design system as a git submodule (vendored at `Vendor/unity-ui-document-design-system`) and links the drop-in folder into `Assets/DesignSystem` via a per-clone OS link. **Pure-runtime consumers of the renderer (the recipe in [Installation](#installation) below) don't need the design system** — only the demo scene does.
-
-If you forgot `--recurse-submodules`, run `git submodule update --init --recursive` after the fact, then create the link.
-
-### Build the WebGL preview locally
-
-The build flow lives in a shared cross-platform orchestrator vendored as a submodule at `Tools/.orchestrator/` — clone with submodules so `Build-Demo.ps1`'s shim resolves:
-
-```powershell
-git submodule update --init --recursive
-copy Tools\Build\config.example.json Tools\Build\config.local.json
-# Edit unity.windowsEditorPath if Unity isn't in C:\Program Files\Unity\Hub\Editor\6000.3.8f1\
-.\Tools\Build\Build-Demo.ps1 -Serve     # build + serve at http://localhost:3000
-.\Tools\Build\Build-Demo.ps1 -Deploy    # build + force-push to gh-pages
-```
-
-`Build-Demo.ps1` is a thin shim — the heavy lifting (lockfile cleanup, Burst-AOT auto-retry, live progress, deploy worktree) lives in [`unity-cross-platform-local-build-orchestrator`](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator). See `Tools/Build/README.md` for daily usage and the orchestrator's README for the full reference.
 
 ## Why this exists
 
