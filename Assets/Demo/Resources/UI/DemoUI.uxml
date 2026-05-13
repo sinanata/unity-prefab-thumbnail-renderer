@@ -1,0 +1,105 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="project://database/Assets/DesignSystem/Resources/UI/Styles/DesignSystem/DesignSystem.uss" />
+    <Style src="project://database/Assets/Demo/Resources/UI/DemoUI.uss" />
+
+    <ui:VisualElement name="root" class="ds-root demo-root" picking-mode="Ignore">
+
+        <ui:VisualElement name="panel-title" class="demo-title-block">
+            <ui:Label text="Prefab Thumbnail Renderer" class="ds-h2" />
+            <ui:Label text="Runtime prefab → Texture2D · async readback · animated yaw + lazy loading" class="ds-body-2 demo-tagline" />
+            <ui:VisualElement class="demo-credits">
+                <ui:Label name="credit-steam"  text="Wishlist Leap of Legends on Steam" class="demo-link" />
+                <ui:Label text="·" class="demo-credit-sep" />
+                <ui:Label name="credit-kenney" text="Assets by Kenney (CC0)" class="demo-link" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panel-promo" class="demo-promo">
+            <ui:Button name="promo-github" class="ds-btn ds-btn--primary ds-btn--sm ds-btn--with-icon">
+                <ui:VisualElement class="ds-icon ds-icon--sm ds-icon--sparkle ds-btn__icon" />
+                <ui:Label text="GitHub" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Category filter pill. The All tab is highlighted by default;
+             tapping a category instantly re-flows the grid (the off-tab
+             tiles are unqueue()'d so the renderer doesn't keep working on
+             content the user can't see). -->
+        <ui:VisualElement name="category-tabs" class="demo-tabs">
+            <ui:Button name="tab-all"        text="All"        class="ds-btn ds-btn--sm ds-btn--primary demo-tab" />
+            <ui:Button name="tab-character"  text="Characters" class="ds-btn ds-btn--sm ds-btn--ghost demo-tab" />
+            <ui:Button name="tab-ship"       text="Ships"      class="ds-btn ds-btn--sm ds-btn--ghost demo-tab" />
+            <ui:Button name="tab-prop"       text="Props"      class="ds-btn ds-btn--sm ds-btn--ghost demo-tab" />
+        </ui:VisualElement>
+
+        <ui:ScrollView name="grid-scroll" class="demo-grid-scroll">
+            <ui:VisualElement name="grid" class="demo-grid" />
+        </ui:ScrollView>
+
+        <!-- ─── Controls (Options + Stats) ───────────────────────────────────
+             One DOM tree, two presentations:
+               · Desktop  — pinned as a right-side fixed panel (drawer chrome
+                 hidden, body always visible, no backdrop).
+               · Mobile   — bottom drawer that slides up via `is-open`. The
+                 trigger button below opens it; the backdrop / close button
+                 close it. Uses the design system's `ds-drawer` primitive. -->
+        <ui:VisualElement name="controls-wrap" class="ds-drawer-wrap demo-controls-wrap">
+            <ui:VisualElement name="controls-backdrop" class="ds-drawer__backdrop demo-controls-backdrop" />
+            <ui:VisualElement name="controls-drawer" class="ds-drawer ds-drawer--bottom ds-card demo-controls-drawer">
+                <ui:VisualElement class="ds-drawer__header demo-controls-header">
+                    <ui:Label text="Options &amp; Stats" class="ds-drawer__title ds-h3" />
+                    <ui:Button name="controls-close" text="Close" class="ds-btn ds-btn--ghost ds-btn--sm ds-drawer__close" />
+                </ui:VisualElement>
+                <ui:ScrollView class="ds-drawer__body demo-controls-body">
+                    <ui:VisualElement class="demo-slider-header">
+                        <ui:Label text="OPTIONS" class="ds-section-label" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="demo-toggle-row">
+                        <ui:VisualElement class="demo-toggle-row__text">
+                            <ui:Label text="Greyscale locked" class="demo-toggle-row__label" />
+                            <ui:Label text="Dim post-process on every captured frame." class="demo-toggle-row__hint" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-greyscale" class="ds-toggle" value="true" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="demo-toggle-row">
+                        <ui:VisualElement class="demo-toggle-row__text">
+                            <ui:Label text="Animate on hover only" class="demo-toggle-row__label" />
+                            <ui:Label text="Tiles rest on frame 0 until pointer enters." class="demo-toggle-row__hint" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-hover" class="ds-toggle" value="false" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="demo-slider-header">
+                        <ui:Label text="STATS" class="ds-section-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="demo-stats">
+                        <ui:VisualElement class="demo-stat-row">
+                            <ui:Label text="Queued"   class="demo-stat-key" />
+                            <ui:Label name="stat-queued" text="0" class="demo-stat-val" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="demo-stat-row">
+                            <ui:Label text="Rendered" class="demo-stat-key" />
+                            <ui:Label name="stat-rendered" text="0" class="demo-stat-val" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="demo-stat-row">
+                            <ui:Label text="Frames"   class="demo-stat-key" />
+                            <ui:Label name="stat-frames" text="0" class="demo-stat-val" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Mobile-only floating trigger that opens the drawer. Hidden on
+             desktop; the desktop layout shows the same content always. -->
+        <ui:Button name="controls-trigger" text="Options &amp; Stats" class="ds-btn ds-btn--primary demo-controls-trigger" />
+
+        <ui:VisualElement name="status" class="ds-toast ds-toast--info demo-status" picking-mode="Ignore">
+            <ui:VisualElement name="status-icon" class="ds-toast__icon ds-icon ds-icon--info" />
+            <ui:Label name="status-text" class="ds-toast__message" text="Ready." />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,451 @@
+/* ============================================================================
+   DEMO LAYOUT OVERLAY
+   Screen-relative panel placement on top of the ds-* design system. Loaded
+   after DesignSystem.uss in DemoUI.uxml.
+
+   Two layout modes, gated by the `.mobile` class on the root (added by
+   DemoUI.cs below 768 CSS-px):
+     · DESKTOP — title top-left, promo top-right, tabs top-center, grid
+       fills the centre, controls panel pinned to the right.
+     · MOBILE  — single-column flow (title → promo → tabs → 2-col grid),
+       controls panel becomes a bottom drawer triggered by a floating
+       "Options & Stats" button.
+   ============================================================================ */
+
+.demo-root {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.demo-title-block {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    max-width: 460px;
+}
+
+.demo-credits {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-1);
+}
+.demo-root .ds-btn { cursor: arrow; }   /* silences runtime cursor warning */
+.demo-root .demo-link { cursor: arrow; }
+.demo-link {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body-2);
+    -unity-font-style: bold;
+    transition-property: color;
+    transition-duration: var(--transition-fast);
+}
+.demo-link:hover { color: var(--color-primary); }
+.demo-credit-sep {
+    color: var(--color-text-disabled);
+    font-size: var(--font-size-body-2);
+    margin-left: var(--space-2);
+    margin-right: var(--space-2);
+}
+
+.demo-promo {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 360px;
+}
+.demo-promo > .ds-btn {
+    margin-left: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+/* Category filter pill — top-center between title and grid. */
+.demo-tabs {
+    position: absolute;
+    top: 80px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+}
+.demo-tabs > .demo-tab {
+    margin-left: var(--space-1);
+    margin-right: var(--space-1);
+    min-width: 96px;
+}
+
+/* Main scrollable grid. Sits below the tabs (top:140) and stops short of
+   the right-hand controls panel; left edge is full-bleed minus a margin. */
+.demo-grid-scroll {
+    position: absolute;
+    top: 140px;
+    left: 16px;
+    right: 296px;
+    bottom: 16px;
+}
+.demo-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────── */
+
+.demo-card {
+    width: 192px;
+    height: 240px;
+    margin-right: var(--space-3);
+    margin-bottom: var(--space-3);
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.demo-card__thumb-wrap {
+    position: relative;
+    width: 100%;
+    height: 168px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-elev);
+    overflow: hidden;
+}
+.demo-card__title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body-1);
+    -unity-font-style: bold;
+    margin-top: var(--space-2);
+}
+.demo-card__subtitle {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body-2);
+    margin-top: 2px;
+}
+.demo-card__badges {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--space-1);
+}
+.demo-card__badges > .ds-badge { margin-right: var(--space-1); }
+
+/* ─── ThumbnailTile component ──────────────────────────────────────────── */
+
+.thumbnail-tile {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.thumbnail-tile__image {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.thumbnail-tile__spinner {
+    width: 28px;
+    height: 28px;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 200ms;
+}
+.thumbnail-tile.is-ready .thumbnail-tile__spinner { opacity: 0; }
+
+/* ============================================================================
+   DESKTOP CONTROLS PANEL (right side)
+   The ds-drawer-wrap + ds-drawer markup is shared with mobile. On desktop
+   we pin the wrap to the right edge, force the drawer open (translate: 0)
+   inline within the wrap, hide the drawer chrome (header / close button)
+   and the backdrop. Same DOM, completely different presentation.
+   ============================================================================ */
+
+.demo-controls-wrap {
+    position: absolute;
+    top: 140px;
+    right: 16px;
+    bottom: 16px;
+    width: 264px;
+    /* The design system's .ds-drawer-wrap defaults to overflow:hidden so
+       a closed off-screen drawer can't bleed out. Desktop renders the
+       drawer in-place, so we re-enable visible overflow for shadows. */
+    overflow: visible;
+}
+/* Pin the drawer to the wrap (no slide animation, always open). */
+.demo-controls-wrap .demo-controls-drawer {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    height: auto;
+    width: auto;
+    translate: 0 0;
+    border-width: 1px;
+    border-radius: var(--radius-lg);
+    transition-duration: 0ms;
+}
+.demo-controls-header { display: none; }
+.demo-controls-backdrop { display: none; }
+.demo-controls-body { padding: 14px; }
+
+.demo-controls-trigger { display: none; }
+
+.demo-toggle-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-3);
+}
+.demo-toggle-row__text {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin-right: var(--space-2);
+}
+.demo-toggle-row__label {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body-1);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+.demo-toggle-row__hint {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-caption);
+    white-space: normal;
+    margin-top: 2px;
+}
+.demo-toggle-row > .ds-toggle {
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+
+.demo-stats { flex-direction: column; }
+.demo-stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+.demo-stat-key {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body-2);
+}
+.demo-stat-val {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body-1);
+    -unity-font-style: bold;
+}
+.demo-slider-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+/* ─── Status toast ───────────────────────────────────────────────────── */
+
+.demo-status {
+    position: absolute;
+    bottom: 16px;
+    align-self: center;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 240ms;
+}
+.demo-status.is-visible { opacity: 1; }
+
+
+/* ============================================================================
+   MOBILE LAYOUT
+   .mobile is added to the root by DemoUI.cs below 768 CSS-px.
+   Strategy:
+     1. Header / promo / tabs collapse to compact single-row strips at the
+        top, in normal flow (no absolute positioning that collides).
+     2. Grid takes the rest of the screen as a 2-column ScrollView.
+     3. The controls panel becomes a bottom-anchored ds-drawer that slides
+        up via `is-open`. A pinned "Options & Stats" trigger button sits
+        bottom-right; backdrop + close button send it back down.
+   ============================================================================ */
+
+.mobile .demo-title-block {
+    position: relative;
+    top: 0; left: 0;
+    max-width: 100%;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+}
+.mobile .demo-tagline {
+    white-space: normal;
+}
+
+.mobile .demo-promo {
+    position: relative;
+    top: 0; right: 0; left: 0;
+    align-self: flex-start;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-1);
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+.mobile .demo-promo > .ds-btn { margin-left: 0; margin-right: var(--space-2); }
+
+/* Tabs: relative flow, single row, no wrap. Each tab gets equal share so
+   they always fit (no overflow into the grid). flex-basis:0 + flex-grow:1
+   distributes the row width evenly; min-width:0 prevents the design
+   system's authored padding from forcing tabs wider than their share. */
+.mobile .demo-tabs {
+    position: relative;
+    top: 0;
+    align-self: stretch;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-2);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    /* Unity USS rejects `justify-content: stretch`. The four tabs all carry
+       flex-grow:1 / flex-basis:0 / min-width:0 below, so they already fill
+       the row evenly — flex-start is just the start-edge alignment. */
+    justify-content: flex-start;
+}
+.mobile .demo-tabs > .demo-tab {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-left: 3px;
+    margin-right: 3px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* Grid: claim everything from end-of-tabs to bottom-of-screen. Use a
+   relative position with flex-grow so it stretches; ScrollView handles
+   overflow. Two columns via 47% card width + auto wrap. */
+.mobile .demo-grid-scroll {
+    position: relative;
+    top: 0; left: 0; right: 0; bottom: 0;
+    flex-grow: 1;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+.mobile .demo-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 72px; /* leave room for trigger button + safe-area */
+}
+.mobile .demo-card {
+    width: 47%;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: var(--space-2);
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.mobile .demo-card__thumb-wrap {
+    height: 140px;
+}
+.mobile .demo-card__title { font-size: var(--font-size-body-2); }
+.mobile .demo-card__subtitle { font-size: var(--font-size-caption); }
+
+/* ─── Mobile drawer (controls panel) ─────────────────────────────────── */
+/* The wrap covers the screen as a positioning context for the drawer +
+   backdrop. UI Toolkit's `picking-mode` is NOT a valid USS property —
+   it's a per-element attribute set via UXML / C#. DemoUI sets the wrap's
+   PickingMode to Ignore at init so its (transparent) bounds never eat
+   clicks meant for the grid behind it; the inner drawer + backdrop
+   default to Position and pick normally. */
+.mobile .demo-controls-wrap {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: auto;
+    overflow: hidden;
+}
+/* Bottom-anchored ds-drawer — design-system default. Sized to ~65% of
+   the viewport. */
+.mobile .demo-controls-wrap .demo-controls-drawer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    top: auto;
+    height: 65%;
+    width: auto;
+    translate: 0 100%;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-property: translate;
+    transition-duration: 220ms;
+    transition-timing-function: ease-in-out;
+}
+.mobile .demo-controls-wrap.is-open .demo-controls-drawer {
+    translate: 0 0;
+}
+
+.mobile .demo-controls-header {
+    display: flex;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-border);
+}
+.mobile .demo-controls-body {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-3);
+    padding-left: 14px;
+    padding-right: 14px;
+    flex-grow: 1;
+}
+
+/* Backdrop: hidden when closed so it can't intercept clicks; opacity
+   fades it in when open. We use display:none (not opacity:0) for the
+   closed state because UI Toolkit still picks fully-transparent elements
+   that occupy bounds — the grid would otherwise become unclickable. */
+.mobile .demo-controls-backdrop {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 220ms;
+}
+.mobile .demo-controls-wrap.is-open .demo-controls-backdrop {
+    display: flex;
+    opacity: 1;
+}
+
+/* Mobile-only floating trigger — fixed to the bottom-right corner, above
+   the grid. Tapping opens the drawer. Hidden by .demo-controls-trigger
+   { display: none; } on desktop above. */
+.mobile .demo-controls-trigger {
+    display: flex;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    min-width: 140px;
+    height: 44px;
+    border-radius: 22px;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+/* Hide the trigger while the drawer is open. UI Toolkit USS doesn't
+   support the `~` sibling combinator, so C# toggles `.is-hidden` on
+   the trigger via Open/CloseControlsDrawer. */
+.demo-controls-trigger.is-hidden { display: none; }
+
+.mobile .demo-status {
+    bottom: 72px;  /* clear the trigger button */
+}

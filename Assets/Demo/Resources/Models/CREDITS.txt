@@ -1,0 +1,16 @@
+Assets in this folder are sourced from Kenney (https://kenney.nl) under Creative Commons Zero (CC0).
+
+Packs used:
+  - Pirate Kit (2.0)               https://kenney.nl/assets/pirate-kit
+  - Watercraft Pack (1.0)          https://kenney.nl/assets/watercraft-pack
+  - Animated Characters 1          https://kenney.nl/assets/animated-characters-1
+
+Pirate/   — props (chest / barrel / cannon / ...) + 5 pirate ships
+Watercraft/ — 5 boats
+Character/ — characterMedium rig + idle/run/jump clips + 4 CC0 skins
+
+No texture or mesh has been modified. Each pack ships its own colormap.png
+that lit every mesh in the pack — kept alongside the FBXes for the demo.
+
+CC0 means free for any use, commercial or otherwise, no attribution
+required. The credit lines in the demo UI are courtesy.
