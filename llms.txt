@@ -1,0 +1,27 @@
+# Unity Prefab Thumbnail Renderer
+
+> Drop-in runtime prefab → Texture2D thumbnail pipeline for Unity 6 + URP. Queue character / item / vehicle / ship prefabs once and get cached thumbnails — static, yaw-rotating, or animator-clip animated — via an offscreen camera with async GPU readback, one frame per tick (no spikes), plus a lazy-load UI Toolkit tile and a built-in spinner + greyscale post-process. Namespace `PrefabThumbnails`, MIT licensed. Battle-tested in the shipping cross-platform game Leap of Legends.
+
+Needs Unity 6 (6000.x or newer); URP recommended (auto-detected). The renderer is a plain C# `IDisposable`, not a MonoBehaviour: construct it, call `Setup()` once, drive `Tick()` every frame from a hub MonoBehaviour, `Dispose()` on teardown. Each `Tick()` renders at most one frame; results are null until ready, so subscribe to `OnThumbnailReady`. The `ThumbnailTile` VisualElement lazy-queues only once it is on screen. To recolour a cached thumbnail, `Evict(key)` then re-`Queue`.
+
+## Documentation
+- [README](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/README.md): what it is, install, quick start, all three modes, the full API, tuning notes, and when not to use it.
+- [Agent guide (AGENTS.md)](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/AGENTS.md): golden rules and API map for AI coding agents.
+- [Contributing](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/CONTRIBUTING.md): ground rules and the pull-request checklist.
+- [Changelog](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/CHANGELOG.md): version history in Keep a Changelog format.
+
+## Source of truth (read these to call the API correctly)
+- [PrefabThumbnailRenderer.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/PrefabThumbnailRenderer.cs): the `IDisposable` renderer — `Setup`, `Queue`, `Tick`, `GetThumbnail` / `GetAnimated`, `Evict`, `OnThumbnailReady`.
+- [ThumbnailRequest.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/ThumbnailRequest.cs): the request struct + the `ThumbnailAnimationMode` enum.
+- [AnimatedThumbnail.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/AnimatedThumbnail.cs): the output strip — `Frames`, `FirstFrame`, `GetFrameAt`.
+- [ThumbnailTile.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/ThumbnailTile.cs): the lazy-loading UI Toolkit tile — `Bind`, `Refresh`, `Unqueue`, `PlaybackTrigger`.
+- [ThumbnailPostProcess.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/ThumbnailPostProcess.cs): `Greyscale`, `GreyscaleDim`, `Tint`.
+
+## Live demo
+- [Interactive WebGL preview](https://sinanata.github.io/unity-prefab-thumbnail-renderer/): a 25-tile grid across all three modes — animated characters, spinning ships, static props — with a category filter, locked-greyscale toggle, and hover-to-animate.
+
+## Sibling tools
+- [Unity UI Toolkit Design System](https://github.com/sinanata/unity-ui-document-design-system), the [Voronoi mesh fracturer](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).
+
+## Optional
+- [Leap of Legends](https://leapoflegends.com): the shipping cross-platform game this renderer was built for and is battle-tested in.

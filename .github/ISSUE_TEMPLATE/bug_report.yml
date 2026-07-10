@@ -1,0 +1,60 @@
+name: Bug report
+description: A thumbnail renders or behaves incorrectly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If you can, reproduce it in the demo first (open `Assets/Demo/Scenes/PrefabThumbnailDemo.unity` and press Play) and attach a screenshot of the broken thumbnail next to what you expected.
+  - type: input
+    id: unity-version
+    attributes:
+      label: Unity version
+      description: Unity 6 URP / AsyncGPUReadback behave differently across 6000.x patch releases.
+      placeholder: "6000.3.8f1"
+    validations:
+      required: true
+  - type: dropdown
+    id: pipeline
+    attributes:
+      label: Render pipeline
+      options:
+        - URP
+        - HDRP
+        - Built-in
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which mode or part?
+      options:
+        - Static
+        - YawRotation
+        - AnimatorClip
+        - ThumbnailTile (UI Toolkit)
+        - Cache / post-process
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw versus what you expected — e.g. black thumbnail, bind pose, wrong framing, bloom baked in, spinner never fades.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: The `ThumbnailRequest` you built and how you drive the renderer. A minimal script helps.
+      render: csharp
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I call `renderer.Tick()` every frame and `renderer.Dispose()` on teardown.
+        - label: For AnimatorClip mode, I set `AnimatorSampleTargetPath` to the rig root (e.g. "Root").
+        - label: I reproduced this in the demo, or attached a minimal repro.

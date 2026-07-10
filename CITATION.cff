@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this thumbnail renderer, please star the repo and, where relevant, cite it as below."
+title: "Unity Prefab Thumbnail Renderer"
+abstract: >-
+  A drop-in runtime pipeline for Unity 6 and URP that renders cached thumbnails
+  of prefabs to Texture2D — static, yaw-rotating, or animator-clip animated —
+  from an offscreen camera with async GPU readback, one frame per tick, plus a
+  lazy-load UI Toolkit tile and a built-in spinner and greyscale post-process.
+  Battle-tested in the shipping cross-platform game Leap of Legends.
+type: software
+authors:
+  - given-names: Sinan
+    family-names: Ata
+    website: "https://x.com/sinanata"
+repository-code: "https://github.com/sinanata/unity-prefab-thumbnail-renderer"
+url: "https://sinanata.github.io/unity-prefab-thumbnail-renderer/"
+license: MIT
+version: "0.2.0"
+date-released: "2026-05-13"
+keywords:
+  - unity
+  - unity6
+  - urp
+  - thumbnail
+  - render-to-texture
+  - preview
+  - ui-toolkit
+  - inventory
+  - cosmetics
+  - game-development

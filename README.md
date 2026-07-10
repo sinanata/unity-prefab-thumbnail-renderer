@@ -1,11 +1,37 @@
 # Unity Prefab Thumbnail Renderer
 
+[![Unity](https://img.shields.io/badge/Unity-6000.0%2B-black?logo=unity&logoColor=white)](https://unity.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-live-22C55E)](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/sinanata/unity-prefab-thumbnail-renderer?logo=github)](https://github.com/sinanata/unity-prefab-thumbnail-renderer/stargazers)
+
 Drop-in **runtime prefab → Texture2D pipeline for Unity 6**. Queue your character / item / vehicle / ship prefabs once, get cached thumbnails — **static**, **yaw-rotating**, or **animator-clip** animated. Async GPU readback (no main-thread stalls), one-frame-per-tick (no spikes), lazy-load tile component for UI Toolkit, built-in spinner + greyscale post-process. Everything you need to power a cosmetic shop, character roster, ship gallery, or item catalog. Open-sourced as part of a small giving-back set of Unity tools — alongside the [UI Toolkit design system](https://github.com/sinanata/unity-ui-document-design-system), the [mesh-fracture pipeline](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).
 
 <blockquote>
 <a href="https://store.steampowered.com/app/2269500/"><img src="docs/leap-of-legends-icon.png" align="left" width="70" height="70" alt="Leap of Legends"></a>
 Built for and battle-tested in <strong><a href="https://leapoflegends.com">Leap of Legends</a></strong>, a cross-platform multiplayer game now live with full cross-play across Steam, iOS, and Android. Every cosmetic thumbnail in the game's store, equip screen, and reward chests is rendered through this pipeline. Play now on <a href="https://store.steampowered.com/app/2269500/">Steam</a>, the <a href="https://apps.apple.com/us/app/leap-of-legends/id6761757484">App Store</a>, and <a href="https://play.google.com/store/apps/details?id=com.exceptionly.leapoflegends">Google Play</a>.
 </blockquote>
+
+> **Using an AI coding assistant?** This repo ships an [`AGENTS.md`](AGENTS.md) and an [`llms.txt`](llms.txt) so Copilot, Cursor, Codex, and Claude Code drive `PrefabThumbnailRenderer` (queue → tick → cache) correctly instead of guessing.
+
+---
+
+## Contents
+
+- [Demo](#demo)
+- [Why this exists](#why-this-exists)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [API](#api)
+- [What makes this robust](#what-makes-this-robust)
+- [Tuning notes](#tuning-notes)
+- [When NOT to use this](#when-not-to-use-this)
+- [Contributing](#contributing)
+- [Sibling repos](#sibling-repos)
+- [Credits & support](#credits--support)
+- [Licence](#licence)
 
 ## Demo
 

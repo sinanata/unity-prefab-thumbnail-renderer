@@ -1,0 +1,34 @@
+name: Feature or improvement request
+description: Suggest an animation mode, editor tool, pipeline path, or improvement.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you requesting?
+      options:
+        - New animation mode (AnimatorState, ParticleBurst, ...)
+        - Editor previewer (dry-run to PNG / GIF / sprite strip)
+        - Compute-shader post-process
+        - Render-pipeline support (HDRP / Built-in)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: Describe the capability and the use case it serves.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API (optional)
+      description: Sketch the call shape — the `ThumbnailRequest` fields or renderer methods you'd add.
+      render: csharp
+  - type: markdown
+    attributes:
+      value: |
+        The core renderer stays UI-agnostic and runtime-only (no `#if UNITY_EDITOR`). See [CONTRIBUTING.md](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/CONTRIBUTING.md).
