@@ -6,7 +6,7 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Stars](https://img.shields.io/github/stars/sinanata/unity-prefab-thumbnail-renderer?logo=github)](https://github.com/sinanata/unity-prefab-thumbnail-renderer/stargazers)
 
-Drop-in **runtime prefab → Texture2D pipeline for Unity 6**. Queue your character / item / vehicle / ship prefabs once, get cached thumbnails — **static**, **yaw-rotating**, or **animator-clip** animated. Async GPU readback (no main-thread stalls), one-frame-per-tick (no spikes), lazy-load tile component for UI Toolkit, built-in spinner + greyscale post-process. Everything you need to power a cosmetic shop, character roster, ship gallery, or item catalog. Open-sourced as part of a small giving-back set of Unity tools — alongside the [UI Toolkit design system](https://github.com/sinanata/unity-ui-document-design-system), the [mesh-fracture pipeline](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).
+Drop-in **runtime prefab → Texture2D pipeline for Unity 6**. Queue your character / item / vehicle / ship prefabs once, get cached thumbnails — **static**, **yaw-rotating**, or **animator-clip** animated. Async GPU readback (no main-thread stalls), one-frame-per-tick (no spikes), lazy-load tile component for UI Toolkit, built-in spinner + greyscale post-process. Everything you need to power a cosmetic shop, character roster, ship gallery, or item catalog. Open-sourced as part of a small giving-back set of Unity tools — alongside the [UI Toolkit design system](https://github.com/sinanata/unity-ui-toolkit-design-system), the [mesh-fracture pipeline](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).
 
 <blockquote>
 <a href="https://store.steampowered.com/app/2269500/"><img src="docs/leap-of-legends-icon.png" align="left" width="70" height="70" alt="Leap of Legends"></a>
@@ -51,7 +51,7 @@ The repo is a complete Unity project — clone, open in Unity 6, press Play. The
 
 ### Cloning this demo project
 
-The demo's UI consumes the design system as a git submodule (vendored at `Vendor/unity-ui-document-design-system`) and links the drop-in folder into `Assets/DesignSystem` via a per-clone OS link. **Pure-runtime consumers of the renderer (the recipe in [Installation](#installation) below) don't need the design system** — only this repo's demo scene does.
+The demo's UI consumes the design system as a git submodule (vendored at `Vendor/unity-ui-toolkit-design-system`) and links the drop-in folder into `Assets/DesignSystem` via a per-clone OS link. **Pure-runtime consumers of the renderer (the recipe in [Installation](#installation) below) don't need the design system** — only this repo's demo scene does.
 
 ```bash
 git clone --recurse-submodules https://github.com/sinanata/unity-prefab-thumbnail-renderer
@@ -62,12 +62,12 @@ Then create the link from `Assets/DesignSystem` to the vendored copy:
 
 ```powershell
 # Windows — directory junction (no admin / Developer Mode required)
-cmd /c mklink /J Assets\DesignSystem Vendor\unity-ui-document-design-system\Assets\DesignSystem
+cmd /c mklink /J Assets\DesignSystem Vendor\unity-ui-toolkit-design-system\Assets\DesignSystem
 ```
 
 ```bash
 # macOS / Linux — symbolic link
-ln -s ../Vendor/unity-ui-document-design-system/Assets/DesignSystem Assets/DesignSystem
+ln -s ../Vendor/unity-ui-toolkit-design-system/Assets/DesignSystem Assets/DesignSystem
 ```
 
 The junction / symlink itself is gitignored; each contributor re-runs the command after their first clone. Open in Unity 6000.3.8f1 (or compatible) and press Play in `Assets/Demo/Scenes/PrefabThumbnailDemo.unity`.
@@ -410,7 +410,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the PR checklist.
 
 This is one of a family of "extracted from Leap of Legends, given back to the Unity community" tools:
 
-- **[unity-ui-document-design-system](https://github.com/sinanata/unity-ui-document-design-system)** — UI Toolkit `ds-*` token + component set used by this demo.
+- **[unity-ui-toolkit-design-system](https://github.com/sinanata/unity-ui-toolkit-design-system)** — UI Toolkit `ds-*` token + component set used by this demo.
 - **[unity-mesh-fracture](https://github.com/sinanata/unity-mesh-fracture)** — Runtime Voronoi mesh fracturing for destruction effects.
 - **[unity-3d-to-sprite-baker](https://github.com/sinanata/unity-3d-to-sprite-baker)** — Bake 3D animated characters into sprite atlases at game start.
 - **[unity-cross-platform-local-build-orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator)** — `Build-Demo.ps1` orchestration for WebGL / Standalone / mobile.

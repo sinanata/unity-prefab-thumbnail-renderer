@@ -27,8 +27,8 @@ Thanks for considering a contribution. This project is small (~700 lines C# runt
 ```bash
 git clone --recurse-submodules https://github.com/sinanata/unity-prefab-thumbnail-renderer
 cd unity-prefab-thumbnail-renderer
-# Windows: cmd /c mklink /J Assets\DesignSystem Vendor\unity-ui-document-design-system\Assets\DesignSystem
-# macOS / Linux: ln -s ../Vendor/unity-ui-document-design-system/Assets/DesignSystem Assets/DesignSystem
+# Windows: cmd /c mklink /J Assets\DesignSystem Vendor\unity-ui-toolkit-design-system\Assets\DesignSystem
+# macOS / Linux: ln -s ../Vendor/unity-ui-toolkit-design-system/Assets/DesignSystem Assets/DesignSystem
 ```
 
 Open in Unity 6000.3.8f1 and press Play in `Assets/Demo/Scenes/PrefabThumbnailDemo.unity`.

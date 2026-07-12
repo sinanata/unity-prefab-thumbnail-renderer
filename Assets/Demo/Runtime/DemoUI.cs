@@ -13,7 +13,7 @@ namespace PrefabThumbnailDemo
     /// <summary>
     /// UI Toolkit demo overlay. Layout in <c>Resources/UI/DemoUI.uxml</c>,
     /// styled by the ds-* design system at <c>Assets/DesignSystem</c>
-    /// (junctioned from the <c>unity-ui-document-design-system</c> submodule).
+    /// (junctioned from the <c>unity-ui-toolkit-design-system</c> submodule).
     /// This file binds data + callbacks; the heavy lifting is done by
     /// <see cref="ThumbnailTile"/> elements created per catalog item.
     /// </summary>

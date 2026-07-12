@@ -28,7 +28,7 @@ Major upgrade: animated thumbnails (yaw-rotation + animator-clip modes), lazy-lo
 - **`Editor/`** scaffolding — `BuildCli` (batchmode WebGL entry point), `EnsureBuildShaders` (registers URP shaders in `AlwaysIncludedShaders`), `EnsureUrpAssets` (first-launch URP RenderPipelineAsset creation), `DemoModelImporter` (FBX import settings for Kenney assets), `DemoImporterMigrator` (re-imports when settings evolve).
 - **`Tools/Build/Build-Demo.ps1`** — WebGL build entry point; forwards to the shared orchestrator submodule at `Tools/.orchestrator`.
 - **`Assets/WebGLTemplates/PrefabThumbnailDemo`** — branded loading screen with iOS-safe `viewport-fit=cover`, devicePixelRatio canvas resize, ribbon link back to LoL.
-- Git submodules: `Vendor/unity-ui-document-design-system` (design system) + `Tools/.orchestrator` (cross-platform build orchestrator).
+- Git submodules: `Vendor/unity-ui-toolkit-design-system` (design system) + `Tools/.orchestrator` (cross-platform build orchestrator).
 
 ### Changed
 
