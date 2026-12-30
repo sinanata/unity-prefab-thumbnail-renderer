@@ -6,7 +6,17 @@
   <meta name="theme-color" content="#0B0F17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>{{{ PRODUCT_NAME }}}</title>
+  <title>Unity Prefab Thumbnail Renderer, live demo | Exceptionly</title>
+  <meta name="description" content="Pictures of your Unity prefabs while the game runs: still, turning or animated, one frame at a time. A grid of characters, ships and props. Free, MIT.">
+  <link rel="canonical" href="https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Exceptionly">
+  <meta property="og:title" content="Unity Prefab Thumbnail Renderer, live demo">
+  <meta property="og:description" content="Pictures of your Unity prefabs while the game runs: still, turning or animated, one frame at a time. A grid of characters, ships and props. Free, MIT.">
+  <meta property="og:url" content="https://sinanata.github.io/unity-prefab-thumbnail-renderer/">
+  <meta property="og:image" content="https://exceptionly.com/art/card-thumbnails.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@exceptionly">
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -144,15 +154,16 @@
 </div>
 
 <div id="loading">
-  <h1>{{{ PRODUCT_NAME }}}</h1>
+  <h1>Unity Prefab Thumbnail Renderer</h1>
   <div id="loading-tagline">Runtime prefab → Texture2D · async GPU readback · animated yaw + lazy loading</div>
   <div id="loading-bar"><div id="loading-fill"></div></div>
   <div id="loading-pct">0%</div>
 </div>
 
 <div id="ribbon">
-  Built for <a href="https://leapoflegends.com" target="_blank" rel="noopener">Leap of Legends</a>
-  · <a href="https://github.com/sinanata/unity-prefab-thumbnail-renderer" target="_blank" rel="noopener">repo</a>
+  Made by <a href="https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/" target="_blank" rel="noopener">Exceptionly</a>
+  · used in <a href="https://leapoflegends.com/" target="_blank" rel="noopener">Leap of Legends</a>
+  · <a href="https://github.com/sinanata/unity-prefab-thumbnail-renderer" target="_blank" rel="noopener">GitHub</a>
 </div>
 
 <script src="Build/{{{ LOADER_FILENAME }}}"></script>
@@ -231,7 +242,7 @@
     setTimeout(() => loadingEl.remove(), 280);
   })
   .catch((message) => {
-    pctEl.textContent = "Failed to load.";
+    pctEl.textContent = "This demo needs WebGL 2.";
     pctEl.style.color = "#EF4444";
     console.error(message);
   });

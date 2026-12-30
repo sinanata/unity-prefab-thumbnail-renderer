@@ -1,6 +1,7 @@
 # Unity Prefab Thumbnail Renderer
 
 [![Unity](https://img.shields.io/badge/Unity-6000.0%2B-black?logo=unity&logoColor=white)](https://unity.com)
+[![By Exceptionly](https://img.shields.io/badge/by-Exceptionly-FF2A17)](https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/demo-live-22C55E)](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -9,8 +10,8 @@
 Drop-in **runtime prefab → Texture2D pipeline for Unity 6**. Queue your character / item / vehicle / ship prefabs once, get cached thumbnails — **static**, **yaw-rotating**, or **animator-clip** animated. Async GPU readback (no main-thread stalls), one-frame-per-tick (no spikes), lazy-load tile component for UI Toolkit, built-in spinner + greyscale post-process. Everything you need to power a cosmetic shop, character roster, ship gallery, or item catalog. Open-sourced as part of a small giving-back set of Unity tools — alongside the [UI Toolkit design system](https://github.com/sinanata/unity-ui-toolkit-design-system), the [mesh-fracture pipeline](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).
 
 <blockquote>
-<a href="https://store.steampowered.com/app/2269500/"><img src="docs/leap-of-legends-icon.png" align="left" width="70" height="70" alt="Leap of Legends"></a>
-Built for and battle-tested in <strong><a href="https://leapoflegends.com">Leap of Legends</a></strong>, a cross-platform multiplayer game now live with full cross-play across Steam, iOS, and Android. Every cosmetic thumbnail in the game's store, equip screen, and reward chests is rendered through this pipeline. Play now on <a href="https://store.steampowered.com/app/2269500/">Steam</a>, the <a href="https://apps.apple.com/us/app/leap-of-legends/id6761757484">App Store</a>, and <a href="https://play.google.com/store/apps/details?id=com.exceptionly.leapoflegends">Google Play</a>.
+<a href="https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/"><img src="docs/exceptionly.png" align="left" width="70" height="70" hspace="12" alt="Exceptionly"></a>
+Made by <strong><a href="https://exceptionly.com/">Exceptionly</a></strong>, an indie game studio, for its own games. Every thumbnail in the store, the equip screen and the reward chests of <strong><a href="https://leapoflegends.com/">Leap of Legends</a></strong> (free, with cross-play on <a href="https://store.steampowered.com/app/2269500/">Steam</a>, the <a href="https://apps.apple.com/us/app/leap-of-legends/id6761757484">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.exceptionly.leapoflegends">Google Play</a>) is rendered through it. What it does, what it doesn't and the demo, on one page: <a href="https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/">exceptionly.com/open-source</a>.
 </blockquote>
 
 > **Using an AI coding assistant?** This repo ships an [`AGENTS.md`](AGENTS.md) and an [`llms.txt`](llms.txt) so Copilot, Cursor, Codex, and Claude Code drive `PrefabThumbnailRenderer` (queue → tick → cache) correctly instead of guessing.
@@ -408,7 +409,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the PR checklist.
 
 ## Sibling repos
 
-This is one of a family of "extracted from Leap of Legends, given back to the Unity community" tools:
+One of a family of tools we took out of our games and gave back:
 
 - **[unity-ui-toolkit-design-system](https://github.com/sinanata/unity-ui-toolkit-design-system)** — UI Toolkit `ds-*` token + component set used by this demo.
 - **[unity-mesh-fracture](https://github.com/sinanata/unity-mesh-fracture)** — Runtime Voronoi mesh fracturing for destruction effects.
@@ -417,11 +418,14 @@ This is one of a family of "extracted from Leap of Legends, given back to the Un
 
 ## Credits & support
 
-Made for **[Leap of Legends](https://leapoflegends.com)**, a cross-platform physics-heavy multiplayer game now live with cross-play on Steam, iOS, Android, and Mac. If this saved you time:
+Made by **[Exceptionly](https://exceptionly.com/)** and [Sinan Ata](https://sinanata.com/). We make games, and we [find game developers and AI engineers](https://exceptionly.com/talent/) for other teams. If this saved you time:
 
 - ⭐ Star the repo
-- 🎮 Play Leap of Legends: [Steam](https://store.steampowered.com/app/2269500/) · [App Store](https://apps.apple.com/us/app/leap-of-legends/id6761757484) · [Google Play](https://play.google.com/store/apps/details?id=com.exceptionly.leapoflegends)
+- 🎮 Play [Leap of Legends](https://leapoflegends.com/), free: [Steam](https://store.steampowered.com/app/2269500/) · [App Store](https://apps.apple.com/us/app/leap-of-legends/id6761757484) · [Google Play](https://play.google.com/store/apps/details?id=com.exceptionly.leapoflegends)
+- 🛰️ Or [Geometry TD](https://geometrytd.com/), tower defense on a starship you fly yourself: [Steam](https://store.steampowered.com/app/2451080/)
 - 🐦 Shout out [@sinanata](https://x.com/sinanata)
+
+Coming next: [City'n Stuff](https://cityandstuff.com/), a crime town in Unreal, and [How They Built the Great Wall](https://exceptionly.com/games/how-they-built-the-great-wall/), a comedy about stolen bricks. All our packages: [exceptionly.com/open-source](https://exceptionly.com/open-source/).
 
 Demo assets are CC0 from [Kenney](https://kenney.nl/) — pirate kit, watercraft pack, animated-characters-1. No attribution required; the credit lines in the demo UI are courtesy.
 
@@ -429,6 +433,3 @@ Demo assets are CC0 from [Kenney](https://kenney.nl/) — pirate kit, watercraft
 
 MIT — see [LICENSE](LICENSE). Free for commercial use. No warranty.
 
----
-
-**[Leap of Legends](https://leapoflegends.com)** · physics · multiplayer · cross-platform · in development · the cosmetic store you'll see at launch is built on this pipeline.
