@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **The live demo has a new address:** <https://open.exceptionly.com/unity-prefab-thumbnail-renderer/>. The old one on sinanata.github.io forwards there.
+- **The license names Exceptionly** instead of Leap of Legends, next to Sinan Ata. It is still MIT.
+- **`README.md`, `llms.txt` and the demo say who makes this package** and link to [its page](https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/).
+
 ## [0.2.0] - 2026-05-13
 
 Major upgrade: animated thumbnails (yaw-rotation + animator-clip modes), lazy-loading tile, hover-to-animate, mobile bottom-drawer demo, full Unity project.
