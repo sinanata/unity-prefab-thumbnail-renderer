@@ -18,7 +18,7 @@ Needs Unity 6 (6000.x or newer); URP recommended (auto-detected). The renderer i
 - [ThumbnailPostProcess.cs](https://github.com/sinanata/unity-prefab-thumbnail-renderer/blob/main/Assets/PrefabThumbnails/Runtime/ThumbnailPostProcess.cs): `Greyscale`, `GreyscaleDim`, `Tint`.
 
 ## Live demo
-- [Interactive WebGL preview](https://sinanata.github.io/unity-prefab-thumbnail-renderer/): a 25-tile grid across all three modes — animated characters, spinning ships, static props — with a category filter, locked-greyscale toggle, and hover-to-animate.
+- [Interactive WebGL preview](https://open.exceptionly.com/unity-prefab-thumbnail-renderer/): a 25-tile grid across all three modes — animated characters, spinning ships, static props — with a category filter, locked-greyscale toggle, and hover-to-animate.
 
 ## Sibling tools
 - [Unity UI Toolkit Design System](https://github.com/sinanata/unity-ui-toolkit-design-system), the [Voronoi mesh fracturer](https://github.com/sinanata/unity-mesh-fracture), the [3D-to-sprite baker](https://github.com/sinanata/unity-3d-to-sprite-baker), and the [cross-platform build orchestrator](https://github.com/sinanata/unity-cross-platform-local-build-orchestrator).

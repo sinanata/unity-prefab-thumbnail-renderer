@@ -3,7 +3,7 @@
 [![Unity](https://img.shields.io/badge/Unity-6000.0%2B-black?logo=unity&logoColor=white)](https://unity.com)
 [![By Exceptionly](https://img.shields.io/badge/by-Exceptionly-FF2A17)](https://exceptionly.com/open-source/unity-prefab-thumbnail-renderer/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-live-22C55E)](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)
+[![Live demo](https://img.shields.io/badge/demo-live-22C55E)](https://open.exceptionly.com/unity-prefab-thumbnail-renderer/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Stars](https://img.shields.io/github/stars/sinanata/unity-prefab-thumbnail-renderer?logo=github)](https://github.com/sinanata/unity-prefab-thumbnail-renderer/stargazers)
 
@@ -36,9 +36,9 @@ Made by <strong><a href="https://exceptionly.com/">Exceptionly</a></strong>, an 
 
 ## Demo
 
-**[▶ Live WebGL preview](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)** — 25-tile grid spanning all three rendering modes: 4 animated characters (`AnimatorClip` — run cycle), 10 ships / boats (`YawRotation` — 360° loop), 11 props (`Static`). Filter by category, toggle locked-greyscale post-process, switch animated tiles to hover-only playback. Mobile (< 768 CSS-px) reflows to a 2-column grid with a bottom drawer for options + stats.
+**[▶ Live WebGL preview](https://open.exceptionly.com/unity-prefab-thumbnail-renderer/)** — 25-tile grid spanning all three rendering modes: 4 animated characters (`AnimatorClip` — run cycle), 10 ships / boats (`YawRotation` — 360° loop), 11 props (`Static`). Filter by category, toggle locked-greyscale post-process, switch animated tiles to hover-only playback. Mobile (< 768 CSS-px) reflows to a 2-column grid with a bottom drawer for options + stats.
 
-[![Unity Prefab Thumbnail Renderer — interactive WebGL preview. 25-tile grid: animated characters run in place, ships spin a full 360°, props render as stills; category filter, locked-greyscale toggle, hover-to-animate toggle, lazy-loading tiles with ds-spinner from the design system.](docs/screenshots/prefab_thumbnail_renderer_showcase.gif)](https://sinanata.github.io/unity-prefab-thumbnail-renderer/)
+[![Unity Prefab Thumbnail Renderer — interactive WebGL preview. 25-tile grid: animated characters run in place, ships spin a full 360°, props render as stills; category filter, locked-greyscale toggle, hover-to-animate toggle, lazy-loading tiles with ds-spinner from the design system.](docs/screenshots/prefab_thumbnail_renderer_showcase.gif)](https://open.exceptionly.com/unity-prefab-thumbnail-renderer/)
 
 The repo is a complete Unity project — clone, open in Unity 6, press Play. The demo scene auto-spawns:
 

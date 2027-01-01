@@ -36,7 +36,7 @@ if (-not (Test-Path $Orch)) {
 
 & $Orch -Title       "Unity Prefab Thumbnail Renderer - Demo Build" `
         -UnityMethod "PrefabThumbnailDemo.BuildTools.BuildCli.BuildWebGL" `
-        -LiveUrl     "https://sinanata.github.io/unity-prefab-thumbnail-renderer/" `
+        -LiveUrl     "https://open.exceptionly.com/unity-prefab-thumbnail-renderer/" `
         -RepoRoot    $RepoRoot `
         -ConfigPath  $ConfigPath `
         @args
